@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff9f9">
+<title>冯永杰年前减脂大决战</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#fa6389;--deep:#e44571;--ink:#392e36;--muted:#867981;--purple:#a482ec;--border:#f2e9eb;--rose:#fff1f4}
+body{background:#fdf8f8;margin:0;font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);padding-bottom:32px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:10px;transition:background .16s,color .16s,transform .16s}button:hover:not(:disabled){color:var(--deep)}button:active:not(:disabled){transform:scale(.97)}button:disabled{cursor:default}input:focus,textarea:focus{outline:none}
+:focus-visible{outline:3px solid #ffaabe;outline-offset:2px}svg{display:block;flex:none}h1,h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:.5px;display:flex;gap:9px;align-items:center}h2 svg,.pink{color:var(--pink)}.link{color:#df5178;font-size:14px;font-weight:500;gap:4px}.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}
+.wrap{width:min(1080px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}.topbar,nav,.row,.brand,.center,.profile,.date,.chips,.chip,.controls,.legend,.task,.title,.entry,.readout{display:flex;align-items:center}.row,.topbar,.entry,.readout{justify-content:space-between;gap:12px}
+.topbar{height:78px;position:relative}.brand{font-size:23px;font-weight:800;letter-spacing:1px;gap:9px}.brand svg{color:var(--pink)}.profile{gap:23px}.profile button{color:#746974}.profile .avatar{border-radius:50%}
+nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:38px;white-space:nowrap}nav button{height:100%;position:relative;color:#7c7079;font-size:16px;font-weight:600;padding:0 7px}nav button.active{color:var(--deep)}nav .active:after{position:absolute;content:"";background:var(--pink);bottom:0;height:3px;left:5px;right:5px;border-radius:6px}
+main.wrap{margin-top:26px;display:grid;gap:20px}
+.hero{background:linear-gradient(108deg,#ffeaef 4%,#ffdee5 56%,#ffd8df);position:relative;border-radius:25px;overflow:hidden;min-height:216px;isolation:isolate;display:flex;align-items:center}.scenery{position:absolute;right:0;height:100%;z-index:-1;bottom:0;max-width:none}.greet{padding:26px 4%}.date{gap:8px;color:#895665;font-size:15px;font-weight:500}.date svg{color:#c25e79}.greet h1{font-size:clamp(30px,3vw,37px);letter-spacing:1.5px;line-height:1.45;color:#4d3039;margin:10px 0 21px;display:flex;align-items:center;gap:2px}.greet h1 svg{color:#ff7695;transform:rotate(12deg)}
+.chips{gap:12px}.chip{gap:7px;padding:8px 15px;border-radius:30px;background:#ffffffc9;font-size:14px;color:#66505b;white-space:nowrap}.chip strong{font:700 18px 'Segoe UI',sans-serif;color:var(--deep)}.lilac,.chip.lilac strong{color:#9168dc}.chip.lilac{color:#66505b}.chip b{color:#99858d;font-size:14px;font-weight:500}.chip svg{color:var(--pink)}.chip.lilac svg{color:#9c76e3}
+.card{padding:24px 27px;background:white;border-radius:22px;box-shadow:0px 5px 18px #652d4605;border:1px solid #f4eaed;min-width:0}
+.title{gap:22px;flex-wrap:wrap}.controls{gap:10px;font-size:14px;color:#6c606a;font-variant-numeric:tabular-nums}.arrow,.x{width:29px;height:29px;border:1px solid #efe7ea;border-radius:50%;color:#796a75}.arrow:hover,.x:hover{background:var(--rose)}.legend{gap:18px;color:#82767d;font-size:13px}.legend span,.legend button,.dots{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;display:block;border-radius:50%;background:#ff779b}.b{background:#ae8deb}.days,.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:20px}
+.day{display:flex;flex-direction:column;gap:3px;background:#fcf8f9;padding:11px 4px 13px;font-size:14px;color:#81717c;border-radius:15px;border:1px solid transparent;position:relative}.day strong{font:650 23px/1.45 'Segoe UI',sans-serif;color:#3c323b}.dots{height:12px;margin-top:3px;gap:5px;justify-content:center}.day:hover:not(.sel){background:#fff3f6}.day.today:not(.sel){border-color:#ff96b1}.day.sel{background:linear-gradient(135deg,#ff83a1,#fa6088);box-shadow:0 6px 13px #fa60882b}.day.sel,.day.sel strong,.day.sel:hover:not(:disabled){color:#fff}.sel .a{background:white}.sel .b{background:#e0d1ff}.day>.tick{position:absolute;right:7px;top:7px;color:#e95f87}.sel>.tick{color:white}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:20px}.tasks,.weight{display:flex;flex-direction:column;gap:15px}.tasks .row,.weight>.row{margin-bottom:4px}.count{font-size:13px;color:#8f7e88}.count b{font-size:15px;color:var(--deep)}
+.task{border-radius:16px;padding:12px 17px 12px 14px;gap:15px;min-height:84px;background:#fff2f5}.task.strength{background:#f6f2ff}.task b{display:block;font-size:16px;margin-bottom:3px}.task .desc{font-size:13px;color:#886b78;display:flex;align-items:center;gap:5px}.strength .desc{color:#817396}.task button{margin-left:auto;color:#ed547e;background:white;box-shadow:0 2px 6px #b3476d0c;border:1px solid #ffccda;border-radius:24px;padding:9px 17px;font-weight:600;font-size:14px}.task button:hover:not(:disabled),.task.done button{background:var(--pink);border-color:transparent;color:white}.strength button{color:#9062db;border-color:#dfd0ff}.strength button:hover:not(:disabled),.strength.done button{background:#a27ae6}.rest{margin-left:auto;color:#8c799c;font-size:13px;padding:6px 12px;background:#ffffffb0;border-radius:20px}.task button:disabled{opacity:.7}.goal{font-size:14px;color:#d9537a}
+.entry{margin:3px 0}.input{display:flex;align-items:center;gap:8px;background:#fcfafb;border:1px solid #ebdfe4;border-radius:14px;padding:0 17px;height:62px;flex:1;min-width:0;color:#887c83;font-size:17px}.input:focus-within,.field:focus{border-color:#ff87a4;box-shadow:0 0 0 3px #fff1f5}.input input{width:100%;min-width:0;border:none;background:none;font-size:27px;color:var(--ink);font-weight:600}.input input::placeholder{color:#b8acb4;font-weight:500;font-size:17px}.primary{background:var(--pink);font-weight:600;color:#fff;border-radius:14px;padding:13px 21px;box-shadow:0 4px 10px #fa638921}.primary:hover:not(:disabled){background:#ef507b;color:white}.primary:disabled{opacity:.55}.entry button{height:62px;min-width:33%}
+.readout{padding:1px 2px;display:flex;justify-content:start;gap:0}.readout>div{width:50%;font-size:13px;color:#8b7d85}.readout>div+div{padding-left:9%;border-left:1px solid var(--border)}.readout strong{display:block;font-size:19px;font-weight:600;color:#54444e;margin-top:2px}.readout small,.metric small{font-size:13px;font-weight:400;margin-left:5px;color:#8d7e86}.footline{border-top:1px solid var(--border);padding-top:13px;margin-top:auto}.footline .small{display:flex;align-items:center;gap:5px}.footline .link{font-size:13px}
+footer{display:flex;align-items:center;justify-content:center;color:#9b8b92;font-size:12px;gap:6px;margin:25px auto 0}footer button{color:#a4667a}
+.pageTitle h1{font-size:26px}.pageTitle{margin:6px 0 1px}.back{padding:6px 11px;border-radius:12px;color:var(--deep);font-size:13px;background:#fff0f4}.month{text-align:center;gap:9px}.weekday{padding:5px 0 9px;font-size:14px;color:var(--muted)}.cell{flex-direction:column;gap:1px;min-height:94px;background:#fcf8f9;border:1px solid transparent;border-radius:13px}.cell:hover{border-color:#ffa2b8}.cell.today{border-color:var(--pink);color:var(--deep)}.cell:disabled{color:#ab9ba5}.cell small{font-size:12px;min-height:18px}.cell .dot:not(.done){background:transparent;box-shadow:inset 0 0 0 1px #f8a7bc}.cell .dot.b:not(.done){box-shadow:inset 0 0 0 1px #c8b4f2}.cell .dot{width:9px;height:9px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.metric{background:#fff3f6;border-radius:16px;padding:16px 20px;font-size:14px;color:var(--muted)}.metric:nth-child(2){background:#f6f2ff}.metric strong{display:block;font-size:28px;color:var(--ink);margin-top:3px}.chart{margin-top:20px;position:relative}.empty{text-align:center;color:var(--muted);padding:30px 0;font-size:14px}.empty svg{margin:0 auto 12px}.switch{display:flex;gap:3px;padding:4px;background:#faf5f7;border-radius:12px}.switch button{font-size:14px;color:var(--muted);padding:6px 13px}.switch .active{color:var(--deep);background:white;box-shadow:0 1px 6px #4d253410}
+.history{border-top:1px solid var(--border);padding:15px 0;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;align-items:center;font-size:14px}.history:first-child{margin-top:20px}.history:last-child{padding-bottom:0}.chart svg{width:100%;overflow:visible}.chart circle{cursor:pointer}.chart circle:hover{stroke-width:5}.chartInfo{text-align:center;color:#906b79;font-size:13px;margin-top:14px}
+dialog{border:none;border-radius:23px;padding:25px;width:min(420px,92%);color:var(--ink);box-shadow:0 15px 70px #572b4230}dialog::backdrop{background:#38223150;backdrop-filter:blur(3px)}dialog form{margin-top:20px;display:grid;gap:14px}dialog label{font-size:14px;display:block}dialog .field{margin-top:7px;width:100%;display:block;background:#fcfafb;border:1px solid #ebdfe4;border-radius:11px;padding:12px 14px}.secondary{background:#f9f4f6;color:#735f6b;padding:12px}.actions{display:flex;gap:10px}.actions>*{flex:1}.danger{color:#c6385f}dialog hr{width:100%;border:0;border-top:1px solid var(--border)}dialog p{font-size:14px;line-height:1.75}#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#443640;color:white;border:0;padding:12px 22px;border-radius:16px;max-width:92vw;width:max-content;font-size:14px;box-shadow:0 3px 20px #3c172220;z-index:5}#toast:empty,.hide{display:none}
+@media(max-width:960px){
+.scenery{right:-92px}.greet{padding-left:3%}.card{padding:21px}.grid{gap:15px}.task{gap:8px;padding:10px}.task button{padding:8px 11px}.entry button{padding:10px 15px}.days{gap:9px}nav{gap:18px}.chip{font-size:13px;padding:7px 12px}.task>svg{width:52px}.brand{font-size:20px}.profile{gap:13px}
+}
+@media(max-width:780px){
+.topbar{height:64px}.wrap{width:94%}.brand{font-size:18px;gap:5px}.brand svg{width:32px}.profile .avatar svg{width:35px}.profile{gap:12px}nav{gap:8px}nav button{font-size:14px}.grid{grid-template-columns:1fr}.hero{min-height:183px}.greet h1{font-size:26px}.chips{gap:6px}.scenery{right:-100px}.card{border-radius:18px}.days{gap:7px}main.wrap{gap:15px;margin-top:18px}.task{gap:14px;padding:10px 18px}.task>svg{width:62px}.task button{padding:9px 18px}.date{font-size:13px}.entry button{min-width:27%}
+}
+@media(max-width:655px){
+body{font-size:14px}.wrap{width:calc(100% - 28px)}.topbar{height:104px;align-items:flex-start;padding-top:10px}.brand{height:36px;font-size:19px}.profile{height:36px;gap:16px}nav{bottom:0;width:100%;justify-content:space-around;height:50px;gap:0}nav button{font-size:14px;gap:5px;padding:0 4px}nav svg{width:17px}
+main.wrap{margin-top:14px;gap:13px}.hero{min-height:163px;border-radius:18px}.scenery{height:85%;right:-66px;mask-image:linear-gradient(90deg,transparent 28%,#000 47%)}.greet{padding:16px}.greet h1{font-size:22px;letter-spacing:.5px;margin:6px 0 11px;gap:0}.greet h1 svg{width:20px;height:20px}.date{font-size:12px;gap:5px}.date svg{width:14px}.chips{align-items:flex-start;flex-direction:column;gap:5px}.chip{font-size:11px;padding:4px 10px;gap:5px}.chip svg{width:15px;height:15px}.chip strong{font-size:14px}.chip b{font-size:12px}
+.card{padding:16px}h2{font-size:16px;gap:6px}h2 svg{width:19px}.title{gap:10px}.week .row{flex-wrap:wrap;gap:0}.week .title{width:100%;justify-content:space-between}.week .legend{display:none}.controls{font-size:12px;gap:6px}.arrow{width:25px;height:25px}.days{gap:5px;margin-top:15px}.day{font-size:11px;padding:8px 0;border-radius:10px;gap:2px}.day strong{font-size:18px}.dots{gap:3px;height:9px}.dot{width:6px;height:6px}.day>.tick{width:10px;right:0;top:0}.grid{gap:13px}.tasks,.weight{gap:11px}.tasks .row,.weight>.row{margin-bottom:1px}.task{min-height:70px;padding:8px 11px;gap:10px;border-radius:13px}.task>svg{width:46px;height:48px}.task b{font-size:15px}.task .desc,.rest{font-size:12px}.task button{font-size:13px;padding:8px 13px}.entry .input,.entry button{height:52px;border-radius:12px}.entry button{min-width:32%}.entry{gap:9px}.entry .input input::placeholder{font-size:15px}.input{padding:0 12px}.footline .small,.footline .link,.goal,.count,.readout>div{font-size:12px}.readout strong{font-size:17px}.pageTitle h1{font-size:21px}.pageTitle .primary{padding:10px 14px}.month{gap:4px}.cell{min-height:70px;font-size:13px;border-radius:8px;gap:3px}.cell small{font-size:10px}.cell .dot{width:7px;height:7px}.weekday{font-size:12px}.legend{gap:10px;font-size:12px}.monthTop{flex-wrap:wrap}.monthTop .title{width:100%;justify-content:space-between}.metrics{gap:7px}.metric{padding:12px 8px;font-size:11px;border-radius:12px}.metric strong{font-size:18px}.metric small{font-size:10px;margin-left:2px}.switch button{font-size:12px;padding:5px 9px}.history{font-size:12px;gap:7px;grid-template-columns:1.4fr 1fr .9fr auto}.back{font-size:12px;padding:4px 7px}.history .link{font-size:12px}.week.hasBack .title{gap:4px}.week.hasBack .controls{gap:4px}.week.hasBack .title h2{font-size:14px}.hasBack h2 svg{display:none}
+}
+@media(max-width:385px){
+.card{padding:13px}.scenery{height:75%;right:-66px}.greet h1{font-size:20px}.greet{padding:13px}.task{gap:6px;padding:7px}.days{gap:3px}.title{gap:5px}.entry button{padding:8px 12px}.input input::placeholder{font-size:13px}.task button{padding:7px 10px}.history{font-size:11px}.week.hasBack h2{display:none}.metrics .metric strong{font-size:16px}
+}
+.brand{font-size:21px;letter-spacing:0}.greet h1 em{font:800 1.32em/1.05 "Segoe UI",sans-serif;color:#f45179;letter-spacing:0;margin:0 6px 3px}.greet h1{margin:9px 0 17px;gap:2px;font-size:34px}.greet h1 svg{margin-left:7px}.profile .sync{font-size:13px;color:var(--deep);background:#fff1f4;padding:7px 11px}
+@media(min-width:656px) and (max-width:1010px){nav{position:static;transform:none;gap:8px}nav button{padding:0 3px;font-size:14px}.brand{font-size:17px}.brand svg{width:32px}.greet h1{font-size:27px}.profile .avatar{display:none}.profile{gap:10px}}
+@media(min-width:656px) and (max-width:740px){nav svg{display:none}.greet h1 svg{display:none}}
+@media(max-width:655px){.brand{font-size:17px}.profile .avatar{display:none}.greet h1{font-size:21px;gap:0;margin:7px 0 11px}.greet h1 em{margin:0 4px 2px}.greet h1 svg{display:none}.profile .sync{padding:6px 8px;font-size:12px}.profile{gap:9px}.scenery{right:-76px}.profile .sync svg{display:none}}
+@media(max-width:385px){.brand{font-size:15px}.greet h1{font-size:18px}.greet h1 em{margin:0 3px 2px}.scenery{right:-73px}.brand svg{width:25px}}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shoe" viewBox="0 0 76 70">
+<g transform="rotate(-13 38 35)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 33Q4 10 10 14l7 7" fill="none" stroke="#e6587e" stroke-width="5"/>
+<path d="M6 46Q4 19 12 18Q22 27 29 19Q28 9 34 11L51 33Q73 38 70 50L64 53L9 50Z" fill="#ff88a4" stroke="#df547b" stroke-width="2.4"/>
+<path d="M8 26Q16 33 25 30L21 46 7 43Z" fill="#ffb5c7"/><path d="M37 42Q45 44 53 35Q66 38 69 46Z" fill="#ffc1cf"/>
+<path d="M8 42Q18 40 28 45Q52 53 70 46Q74 59 54 59L8 54Q3 53 5 45Z" fill="#fffaf4" stroke="#dc5579" stroke-width="2.4"/>
+<path d="M14 49l3 .5m3 .5 3 .5" stroke="#ffb0bd" stroke-width="3"/>
+<path d="M36 19l-7 4m13 2-8 4m13 2-7 4" stroke="white" stroke-width="4"/>
+<path d="M17 34q7-5 7 2-1 4-7 5-6-7 0-7" fill="#fff"/>
+</g></symbol>
+<symbol id="dumb" viewBox="0 0 76 70">
+<g transform="rotate(-34 38 35)" stroke="#8965c5" stroke-width="2.5">
+<rect x="3" y="30" width="70" height="10" rx="4" fill="#eee4ff"/>
+<rect x="16" y="15" width="11" height="40" rx="5" fill="#b797f2"/><rect x="7" y="22" width="10" height="26" rx="4" fill="#d4bdff"/>
+<rect x="49" y="15" width="11" height="40" rx="5" fill="#b797f2"/><rect x="59" y="22" width="10" height="26" rx="4" fill="#d4bdff"/>
+<path stroke="#f2eaff" stroke-linecap="round" d="M21 21v9m33-9v9m-42-3v4m52-4v4"/>
+</g></symbol>
+<symbol id="logo" viewBox="0 0 44 44">
+<path d="M22 39C18 39 2 24 2 15 2 4 15 1 22 10 30 1 42 4 42 15 42 25 25 39 22 39" fill="currentColor"/><path d="M8 21h7l4-8 5 15 4-9 2 2h6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="avatar" viewBox="0 0 42 42">
+<circle cx="21" cy="21" r="21" fill="#ffe0e6"/>
+<path d="M13 18C4 3 15 1 19 16L23 16C26 0 38 4 29 18C43 35 27 36 21 36S0 34 13 18Z" fill="#fffefa" stroke="#78474a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M15 24v2m12-2v2m-8 1q2 3 4 0" stroke="#754347" fill="none" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 28h1m16 0h1" stroke="#ffa0b4" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M27 15q-6-7-6-1t6 4q6 5 6-1t-6-2" fill="#ff749a"/></symbol>
+</defs></svg>
+<header><div class="topbar wrap" id="bar"></div></header>
+<main class="wrap" id="main"></main>
+<footer id="footer"></footer>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<template id="art"><svg class="scenery" viewBox="0 0 680 224" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#ffc1cd"/><stop offset="1" stop-color="#ffdee1"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/></linearGradient>
+ <mask id="fadeLeft"><path fill="url(#fade)" d="M0 0h680v224H0z"/></mask>
+ <g id="cloud" fill="#fff" opacity=".84"><path d="M0 25c0-9 8-15 18-13C24-6 53-6 60 13q19-3 21 12Z"/></g>
+ <g id="star" fill="#fff"><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/></g>
+ <g id="blossom"><path fill="#fffdf7" d="M0-4c-5-13-15-3-7 2-14-3-9 11 0 7-8 11 8 12 7 2 7 11 16-2 7-4 13-5 2-15-3-7 3-8-5-9-4 0"/><circle r="3.6" fill="#ffb74f"/></g>
+ <g id="love"><path d="M0 11C-29-5-6-18 0-6c8-12 28 3 0 17" fill="#ff829c"/><path d="M-9-4l2-2" fill="none" stroke="#ffe9e8" stroke-width="2.5" stroke-linecap="round"/></g>
+ <g id="bush"><path fill="#f696aa" d="M-40 4Q-76-41-29-16Q-42-61-12-27Q-9-77 6-34Q43-74 26-24Q65-56 47-12L44 4Z"/><path d="M-24-11l7 7M-2-30l5 20m17-9-5 12" stroke="#ffc2c9" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+<g mask="url(#fadeLeft)">
+<circle cx="565" cy="94" r="56" fill="#fff3dc" opacity=".94"/>
+<use href="#cloud" transform="translate(89 72) scale(1.1)"/><use href="#cloud" transform="translate(481 32) scale(.74)"/><use href="#cloud" transform="translate(583 74) scale(1.4)"/>
+<path fill="#ffcdd5" d="M0 166Q120 95 238 137Q341 180 440 132T680 119V224H0"/>
+<path fill="url(#land)" d="M0 150Q118 167 210 137T441 144T680 118V224H0"/>
+<path fill="#ffb7c4" d="M0 189Q103 109 228 159Q380 215 537 146Q618 112 680 138V224H0Z"/>
+<path fill="#ffabbc" d="M94 211q41-49 97-42q-1-37 36-19 25-43 52 2 40-3 35 42l201-9q-5-32 26-31 15-39 44-17 28-39 61-8 30-18 48 5v95H90Z"/>
+<path fill="#ffe9dc" d="M0 224Q262 134 680 179V224Z"/>
+<path d="M0 224Q244 149 680 192" fill="none" stroke="#fff8ec" stroke-width="5"/>
+<path fill="#ffd2c2" d="M0 224Q329 164 680 203V224Z"/>
+<path d="M281 215l49-5m144-3 40 2m-327-8 27-6m365-4 36 4" stroke="#fff5e3" stroke-width="4" stroke-linecap="round"/>
+<use href="#bush" transform="translate(180 225) rotate(-9) scale(.98)"/><use href="#bush" transform="translate(101 228) scale(1.55)"/><use href="#bush" transform="translate(655 228) scale(1.63)"/><use href="#bush" transform="translate(579 234) rotate(-15) scale(1.05)"/>
+<path fill="#ffb1bc" d="M34 225q32-67 81-33 17-14 28 6 39-16 44 14 26-17 53 13M539 226q12-26 49-11 1-25 30-15 30-35 62 3v22Z"/>
+<use href="#blossom" transform="translate(154 205) scale(.78)"/><use href="#blossom" transform="translate(633 199) scale(1.15)"/><use href="#blossom" transform="translate(581 213) scale(.6)"/><use href="#blossom" transform="translate(231 155) scale(.5)"/>
+<g fill="#fff4df"><circle cx="204" cy="211" r="3"/><circle cx="608" cy="212" r="3"/><circle cx="668" cy="202" r="4"/><circle cx="565" cy="147" r="3"/><circle cx="545" cy="164" r="2"/></g>
+</g>
+<use href="#love" transform="translate(514 83) rotate(16) scale(.9)"/><use href="#love" transform="translate(540 66) rotate(23) scale(.5)"/>
+<use href="#star" transform="translate(300 41) scale(.91)"/><use href="#star" transform="translate(240 91) scale(.7)"/><use href="#star" transform="translate(503 130) scale(.68)"/><use href="#star" transform="translate(616 34) scale(1.03)"/>
+<g stroke-linecap="round" stroke-width="4" fill="none"><path d="M250 109h63m-23 13h37m-58 11h19" stroke="#fff"/><path d="M310 82h-28m37 12h-12" stroke="#ff9bb0"/></g>
+<ellipse cx="395" cy="196" rx="83" ry="7" fill="#f4a49b" opacity=".48"/>
+<g transform="translate(400 115) scale(.93) rotate(8)" stroke="#683e42" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+<!-- legs and trainers -->
+<path d="M-26 41Q-38 64-63 53L-57 34-33 27M-2 51Q11 71 28 57L36 42Q17 32 7 34" fill="#fffaf5"/>
+<g fill="#ff819e"><path d="M-53 35Q-64 23-73 33L-81 59Q-84 71-72 71Q-66 71-61 55L-53 52Z"/><path d="M21 46Q19 38 27 34L41 33Q59 19 64 35L64 41Q64 46 30 62Z"/></g>
+<g fill="#fff8ef" stroke-width="3.2"><path d="M-70 30Q-76 23-80 35L-87 61Q-88 69-80 70Z"/><path d="M26 59Q50 48 63 33Q70 32 68 42Q58 56 32 66Q26 67 26 59Z"/></g>
+<path d="M-62 55l-6-2m9-5-7-3m109-9 3 5m-10-2 3 5" stroke="#fff" stroke-width="3"/>
+<circle cx="-46" cy="23" r="13" fill="#fff"/>
+<path d="M-34 21Q-57 42-30 53Q-15 61-10 51Q9 59 19 36L5 18Z" fill="#855b76"/>
+<path d="M14 5Q27 15 36 0Q48-8 52 5Q55 25 23 29L5 23" fill="#fff9f1"/>
+<path d="M-18-13Q-35-5-41 29Q-19 44 14 34Q18 11 10-11Z" fill="#ff7694"/>
+<path d="M-34 24Q-11 35 10 28" fill="none" stroke="#ffb8be" stroke-width="4"/>
+<path d="M-26-2Q-45-7-57 7Q-63 14-57 21Q-49 28-38 17L-27 17Q-17 11-26-2" fill="#fffaf4"/>
+<!-- ears -->
+<path d="M-25-50C-43-52-97-68-82-86C-69-101-27-81-8-65C-21-86-31-105-10-105C9-106 27-81 28-59" fill="#fffdf9"/>
+<path d="M-39-64Q-56-83-71-81Q-79-76-39-64M9-74Q-18-102-5-96Q10-93 18-73" fill="#ffb0ba" stroke="none"/>
+<path d="M-48-44Q-64-30-83-34L-73-25L-83-17Q-56-11-42-36M-48-40Q-67-60-78-48Q-65-30-48-40" fill="#f45d84"/>
+<!-- face -->
+<path d="M-48-31C-48-63-20-76 12-76C48-76 63-60 67-38C78-14 63 3 30 6C6 10-27 7-41-6Q-52-15-48-31Z" fill="#fffdfa"/>
+<path d="M-44-33Q-43 6 36 2Q-24 14-42-13Q-48-21-44-33Z" fill="#ffebde" stroke="none"/>
+<path d="M-49-31Q-27-62 66-49L61-61Q-6-81-45-49Q-53-43-49-31Z" fill="#ff7294"/>
+<path d="M-41-43Q-17-63 28-59" stroke="#ffafb9" stroke-width="3" fill="none"/>
+<g fill="#5b3738" stroke="none"><ellipse cx="5" cy="-24" rx="4.4" ry="6.4"/><ellipse cx="50" cy="-26" rx="4.4" ry="6.4"/><ellipse fill="#ffacb2" cx="-10" cy="-14" rx="10" ry="6"/><ellipse fill="#ffacb2" cx="59" cy="-17" rx="7" ry="5"/></g>
+<path d="M21-21q8-4 15-1q-3 10-8 10q-6 0-7-9Z" fill="#ff90a4" stroke-width="3"/>
+<path d="M-15-15l-1 3m7-4-1 3m67-5-1 2m6-3-1 2" stroke="#ff808f" stroke-width="2"/>
+</g>
+<g fill="#fff9ef" stroke="#f7b29f" stroke-width="2"><path d="M301 185q-18-2-14-10 4-8 14-4 2-20 16-13 9 2 5 13 13 2 16 14Z"/><circle cx="274" cy="171" r="5"/></g>
+</svg></template>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),main=$('main'),modal=$('modal'),paths={
+ home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h.2m4.8 0h.2m4.8 0h.2M7 17h.2m4.8 0h.2',
+ trend:'M3 4v16h18M6 15l5-5 4 3 6-7m-5 0h5v5',
+ settings:'M9 5 10 2h4l1 3 2 1 3-.4 2 3.6-2.2 2v2l2 2-2 3.5-3-.6-2 1.2L14 22h-4l-1-2.7-2-1.2-3 .6-2-3.5 2-2v-2l-2-2 2-3.6 3 .4zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',plus:'M12 5v14M5 12h14',close:'m6 6 12 12M6 18 18 6',check:'m5 12 4 4 10-10',
+ task:'M9 5H6q-2 0-2 2v13q0 1 2 1h12q2 0 2-2V7q0-2-2-2h-3M9 3h6v4H9zM8 14l3 3 5-6',
+ scale:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM6.5 8q5.5-3.5 11 0L15 12H9zM12 12l1-3',
+ flag:'M5 21V4c6-4 9 4 16 0v10c-6 4-10-4-16 0',
+ time:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 7v5l3 2',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+ gym:'m4 9 6 6m-8-3 5 5m7-8 6 6m-3-8 5 5M8 13l8-4M6 20l-5-5m22-6-5-5',
+ fire:'M12 2C11 8 5 9 5 15a7 7 0 0 0 14 0q0-5-3-7 0 3-2 4Q16 6 12 2Z'
+};
+function use(id,size=22,cls=""){return '<svg aria-hidden="true" class="'+cls+'" width="'+size+'" height="'+size+'"><use href="#'+id+'"/></svg>'}
+function ico(id,size=20,cls=""){return '<svg class="'+cls+'" width="'+size+'" height="'+size+'" aria-hidden="true" viewBox="0 0 24 24" fill="'+(id==='fire'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>'}
+function btn(action,label,cls='',attrs=''){return '<button type="button" data-do="'+action+'" class="'+cls+'" '+attrs+'>'+label+'</button>'}
+const pad=n=>String(n).padStart(2,'0'),key=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),today=()=>key(new Date()),date=s=>new Date(s+'T12:00:00'),shift=(s,n)=>{let t=date(s);t.setDate(t.getDate()+n);return key(t)},day=s=>(date(s).getDay()+6)%7,monday=s=>shift(s,-day(s)),strength=s=>[2,4,5,6].includes(day(s)),wd='一二三四五六日',short=s=>(+s.slice(5,7))+'月'+(+s.slice(8))+'日',long=s=>s.slice(0,4)+'年'+short(s)+'　星期'+wd[day(s)],range=n=>Array.from({length:n},(_,i)=>i);
+const unit='<small>kg</small>',fmt=n=>n===undefined?'—':n.toFixed(1),delta=(n,m)=>n===undefined||m===undefined?'—':(n>m?'+':'')+(n-m).toFixed(1);
+let focusDay=today(),month=focusDay.slice(0,7),view='home',period=30,limit=15,toastTimer,volatile=false;
+const mode="static";
+const hosted=mode!=='static',ghKey='fit.sync.v1';
+let gh=null;
+if(!hosted&&location.protocol==='https:'){try{gh=JSON.parse(localStorage.getItem(ghKey))}catch{}}
+const online=()=>hosted||!!gh;
+let revision=null,sending=false,refreshing=false,changes=[],failed=false;
+function status(){
+ const s=$('syncStatus');if(!s)return;
+ s.textContent=failed?'同步中断 · 点击重试':changes.length?'正在同步…':revision===null?'连接中…':hosted?'已连接电脑 · 自动同步':'已同步至私有仓库';
+ s.className=failed?'danger':'';
+}
+async function api(path,body){
+ const r=await fetch(path,{method:body?'PUT':'GET',headers:{'X-Diary':'1',...(body?{'Content-Type':'application/json'}:{})},cache:'no-store',body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error(String(r.status));return r.json()
+}
+async function github(c,body,check=false){
+ const url='https://api.github.com/repos/'+c.repo+(check?'':'/contents/diary.json');
+ const r=await fetch(url,{method:body?'PUT':'GET',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({content:btoa(JSON.stringify(body.data)),message:'Update diary',...(body.rev==='0'?{}:{sha:body.rev})}):undefined,signal:AbortSignal.timeout(15000)});
+ if(!check&&!body&&r.status===404)return {rev:'0',data:blank()};
+ if(!r.ok)throw Error(String(r.status));const result=await r.json();
+ if(check){if(!result.private)throw Error('public');return}
+ if(body)return {rev:result.content.sha};
+ return {rev:result.sha,data:parseData(atob(result.content))}
+}
+async function remote(body){if(hosted)return api('data',body);if(!gh)throw Error();if(body)await github(gh,null,true);return github(gh,body)}
+function candidate(base,edits){
+ let copy=structuredCloneSafe(base);
+ for(const c of edits){
+ if(c.whole){copy=structuredCloneSafe(c.whole);continue}
+ if(c.a==='goal'){copy.goal=c.value;continue}
+ const r=copy.days[c.k]??={};
+ if(c.value===undefined)delete r[c.a];else r[c.a]=c.value;
+ if(!Object.keys(r).length)delete copy.days[c.k]
+ }return copy
+}
+function structuredCloneSafe(obj){return JSON.parse(JSON.stringify(obj))}
+function remember(){if(!hosted&&!volatile)try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{volatile=true}}
+function remoteDisplay(){
+ const field=$('kg'),draft=field&&(field===document.activeElement||field.value!==(weightAt(focusDay)?fmt(weightAt(focusDay)):'')),v=field?.value;
+ return ()=>{render();if(draft&&$('kg')){$('kg').value=v;$('kg').focus()}}
+}
+async function sync(){
+ if(!online()||sending||refreshing)return;
+ sending=true;status();
+ try{
+ let tries=0;
+ while(changes.length){
+ const count=changes.length,old=await remote(),data=candidate(parseData(JSON.stringify(old.data)),changes.slice(0,count));
+ try{const info=await remote({rev:old.rev,data});revision=info.rev}
+ catch(e){if((e.message==='409'||e.message==='422')&&++tries<4)continue;throw e}
+ changes.splice(0,count);
+ const next=candidate(data,changes);
+ if(JSON.stringify(next)!==JSON.stringify(db)){const redraw=remoteDisplay();db=next;remember();redraw()}
+ }
+ failed=false;
+ }catch{failed=true;notify('同步失败，请保持页面打开并重试。')}
+ finally{sending=false;status()}
+}
+async function refresh(){
+ if(!online()||sending||refreshing)return;
+ if(changes.length)return sync();
+ refreshing=true;
+ try{
+ const result=await remote();
+ failed=false;
+ if(!changes.length&&result.rev!==revision){
+ const data=parseData(JSON.stringify(result.data));
+ const redraw=remoteDisplay();db=data;revision=result.rev;remember();redraw()
+ }
+ }catch{failed=true}
+ finally{
+ refreshing=false;status();if(changes.length)sync();
+ if(revision===null&&hosted){main.innerHTML='<section class="card"><h2>未能连接电脑</h2><p class="empty">确认连接同一 Wi-Fi，电脑上的同步服务正在运行。</p>'+btn('retry','重新连接','primary')+'</section>'}
+ }
+}
+async function pairing(){
+ if(mode==='host'){
+ showDialog('手机扫码同步','<p id="tip">正在生成专属二维码…</p>'+btn('close','完成','primary'),()=>modal.close());
+ try{const result=await api('pair');if(!result.url)throw Error();
+ const tip=$('tip');if(!tip)return;
+ tip.innerHTML='<span>手机连接同一可信 Wi-Fi 后，用相机扫码打开。请保持电脑开机。</span><img alt="手机专属同步二维码" width="218" height="218" style="display:block;margin:auto" src="'+result.qr+'"><a style="display:block;word-break:break-all" class="link" href="'+result.url+'">'+result.url+'</a><br><span class="small">链接可读写全部记录，请勿转发。局域网使用 HTTP，访客网络或公司网络可能限制设备互访。</span>'
+ }catch{if($('tip'))$('tip').textContent='未找到可用的 Wi-Fi 地址，请重新连接。'}return
+ }
+ if(mode==='mobile')return refresh();
+ if(location.protocol!=='https:')return settings();
+ if(gh)return showDialog('GitHub 同步','<p>正在同步至你的私有仓库。断开仅移除此浏览器中的连接信息，记录会保留。</p><div class="actions">'+btn('close','返回','secondary')+'<button class="primary">断开同步</button></div>',()=>{localStorage.removeItem(ghKey);location.reload()});
+ showDialog('连接私有仓库',`<p class="small">在 GitHub 新建单独的私有仓库，勾选添加 README。为它创建仅限此仓库、Contents 可读写的细粒度令牌。只在本人的设备中输入，令牌保存在此浏览器，仅发往 GitHub。请勿在公共设备使用。</p>
+ <label>私有数据仓库<input class="field" id="repo" placeholder="用户名/fit-diary-data" required></label>
+ <label>细粒度令牌<input class="field" id="token" type="password" autocomplete="off" required></label>
+ <p class="small">已有云端记录时，将用云端记录替换本地记录，请先备份。空仓库会上传本地记录。每台设备需分别连接。</p>
+ <button class="primary">连接并同步</button>`,async()=>{
+ const c={repo:$('repo').value.trim(),token:$('token').value.trim()};
+ if(!/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(c.repo)||!c.token.startsWith('github_pat_'))return problem('请填写仓库路径和 GitHub 细粒度令牌');
+ try{
+ await github(c,null,true);const old=await github(c);
+ if(old.rev==='0')await github(c,{data:db,rev:'0'});
+ localStorage.setItem(ghKey,JSON.stringify(c));location.reload()
+ }catch(e){problem(e.message==='public'?'拒绝向公开仓库写入，请选择私有仓库。':'无法连接，请核对仓库、权限和网络。')}
+ })
+}
+window.addEventListener('beforeunload',e=>{if(changes.length){e.preventDefault();e.returnValue=''}});
+
+const storageKey='qingying.diary.v1';
+function blank(){return {version:1,goal:null,days:{}}}
+function validWeight(v){return Number.isFinite(v)&&v>=1&&v<=999.9&&Math.abs(v*10-Math.round(v*10))<.000001}
+function parseData(s){
+ const obj=JSON.parse(s),out=blank();
+ if(obj?.version!==1||!obj.days||typeof obj.days!=='object'||Array.isArray(obj.days)||!(obj.goal===null||validWeight(obj.goal)))throw Error();
+ out.goal=obj.goal;
+ for(const [k,r] of Object.entries(obj.days)){
+  if(!/^\d{4}-\d\d-\d\d$/.test(k)||key(date(k))!==k||!r||typeof r!=='object'||Array.isArray(r))throw Error();
+  const entry={};
+  for(const [a,v] of Object.entries(r)){
+   if(a==='w'&&validWeight(v)||a==='a'&&v===true||a==='b'&&v===true&&strength(k))entry[a]=v;else throw Error()
+  }if(Object.keys(entry).length)out.days[k]=entry
+ }return out
+}
+let db=blank();
+function read(){try{const s=localStorage.getItem(storageKey);db=s===null?blank():parseData(s);volatile=false}catch{volatile=true}}
+if(!hosted)read();
+function save(edit){remember();if(online()){changes.push(edit||{whole:structuredCloneSafe(db)});sync()}}
+function notify(msg){clearTimeout(toastTimer);$('toast').textContent=msg;toastTimer=setTimeout(()=>$('toast').textContent='',2600)}
+function update(k,a,value){
+ const r=db.days[k]??={};if(value===undefined)delete r[a];else r[a]=value;
+ if(!Object.keys(r).length)delete db.days[k];
+ save({k,a,value});render()
+}
+const rec=s=>db.days[s]||{},weights=()=>Object.keys(db.days).filter(k=>rec(k).w!==undefined).sort(),weightAt=k=>rec(k).w;
+function controls(type,label){return '<div class="controls">'+btn(type+'-prev',ico('left',16),'arrow','aria-label="上一'+(type==='week'?'周':'月')+'"')+'<span>'+label+'</span>'+btn(type+'-next',ico('right',16),'arrow','aria-label="下一'+(type==='week'?'周':'月')+'"')+'</div>'}
+const legend='<div class="legend"><span><i class="dot a"></i>有氧</span><span><i class="dot b"></i>无氧</span></div>';
+function dots(k){return '<div class="dots"><i class="dot a '+(rec(k).a?'done':'')+'"></i>'+(strength(k)?'<i class="dot b '+(rec(k).b?'done':'')+'"></i>':'')+'</div>'}
+function dashboard(){
+ const k=focusDay,t=today(),now=t===k,future=k>t,start=monday(k),dates=range(7).map(i=>shift(start,i)),r=rec(k),hasB=strength(k),previous=weights().filter(d=>d<k).pop(),last=weightAt(previous),weekWord=monday(t)===start?'本周':'该周';
+ const chip=(a,label)=>'<div class="chip '+(a==='a'?'':'lilac')+'">'+(a==='a'?ico('fire',19):use('dumb',23))+weekWord+label+' <strong>'+dates.filter(d=>rec(d)[a]).length+'</strong><b>/ '+(a==='a'?'7 天':'4 次')+'</b></div>';
+ const task=(a)=>{
+ const isA=a==='a',done=r[a],off=!isA&&!hasB;
+ return '<div class="task '+(isA?'':'strength')+(done?' done':'')+'">'+use(isA?'shoe':'dumb',60)+'<div><b>'+(isA?'有氧运动':'无氧训练')+'</b><span class="desc">'+(isA?ico('time',14)+'45 分钟':off?'周三、五、六、日':'力量训练 · 1 次')+'</span></div>'+
+ (off?'<span class="rest">休息日</span>':btn('tick-'+a,done?ico('check',17)+'已打卡':future?'未开始':ico('check',17)+'打卡','',(future?'disabled ':'')+'aria-pressed="'+!!done+'" aria-label="'+(isA?'有氧':'无氧')+(done?'取消打卡':'打卡')+'"'))+'</div>'
+ };
+ const all=r.a&&(!hasB||r.b);
+ const remaining=Math.round((date('2027-02-04')-date(t))/86400000);
+ const greeting=remaining>0?'距离过年还有<em>'+remaining+'</em>天':remaining===0?'今天过年啦！':'新年继续加油呀！';
+ return `<section class="hero">${$('art').innerHTML}<div class="greet">
+ <p class="date">${ico('calendar',17)}${long(k)}</p>
+ <h1>${greeting}${use('logo',30)}</h1>
+ <div class="chips">${chip('a','有氧')}${chip('b','无氧')}</div></div></section>
+ <section class="card week ${now?'':'hasBack'}"><div class="row"><div class="title"><h2>${ico('calendar',22)}${weekWord}计划</h2>
+ ${controls('week',short(start)+' – '+short(dates[6]))}${now?'':btn('today','回到今天','back')}</div>${legend}</div>
+ <div class="days">${dates.map((d,i)=>btn('date'+d,'<span>'+(d===t?'今天':'周'+wd[i])+'</span><strong>'+Number(d.slice(8))+'</strong>'+dots(d)+(rec(d).a||rec(d).b?ico('check',16,'tick'):''),'day '+(k===d?'sel ':'')+(d===t?'today':''),'aria-label="'+long(d)+'" aria-pressed="'+(k===d)+'"')).join('')}</div></section>
+ <div class="grid">
+ <section class="card tasks"><div class="row"><h2>${ico('task',23)}${now?'今日':'当日'}任务</h2><span class="count">已完成 <b>${+!!r.a + +!!r.b}</b> / ${hasB?2:1} 项</span></div>
+ ${task('a')}${task('b')}</section>
+ <section class="card weight"><div class="row"><h2>${ico('scale',23)}${now?'今日':'当日'}体重</h2>
+ ${btn('settings',ico('flag',16)+(db.goal?'目标 '+fmt(db.goal)+' kg':'设置目标'),'goal')}</div>
+ <form id="weightForm" class="entry"><label class="input"><input type="text" inputmode="decimal" required aria-label="体重（千克）" id="kg" autocomplete="off" placeholder="${future?'未到记录日期':'输入体重'}" value="${r.w?fmt(r.w):''}" ${future?'disabled':''}><span>kg</span></label><button class="primary" ${future?'disabled':''}>${r.w?ico('check',19)+'保存修改':ico('plus',18)+'记录体重'}</button></form>
+ <div class="readout"><div>上次体重${previous?' · '+short(previous):''}<strong>${fmt(last)+unit}</strong></div><div>较上次变化<strong>${delta(r.w,last)+unit}</strong></div></div>
+ <div class="row footline">${r.w?btn('delete'+k,'删除本次记录','small'):'<span class="small">'+ico('time',14)+'建议晨起空腹称重</span>'}${btn('trend','查看趋势'+ico('right',15),'link')}</div>
+ </section></div>`
+}
+function calendar(){
+ const first=month+'-01',len=new Date(+month.slice(0,4),+month.slice(5),0).getDate();
+ return `<div class="row pageTitle"><h1>打卡日历</h1>${btn('today','回到今天','back')}</div>
+ <section class="card"><div class="row monthTop"><div class="title">${controls('month',month.slice(0,4)+'年'+Number(month.slice(5))+'月')}<span class="small">实心表示已打卡</span></div>${legend}</div>
+ <div class="month">${[...wd].map(w=>'<span class="weekday">周'+w+'</span>').join('')}${'<span></span>'.repeat(day(first))}
+ ${range(len).map(i=>{const k=shift(first,i),w=weightAt(k);return btn('open'+k,'<b>'+ (i+1)+'</b>'+dots(k)+'<small>'+(w?fmt(w)+' kg':'')+'</small>','cell '+(k===today()?'today':''),'aria-label="'+long(k)+'"')}).join('')}</div></section>
+ <p class="small">选择日期即可查看计划、补打卡或修改体重。</p>`
+}
+function trends(){
+ const keys=weights().reverse(),latest=weightAt(keys[0]),first=weightAt(keys.at(-1));
+ return `<div class="row pageTitle"><h1>体重趋势</h1>${btn('add',ico('plus',18)+'记录体重','primary')}</div>
+ <div class="metrics">${[['最新体重',fmt(latest)],['累计变化',delta(latest,first)],['目标体重',fmt(db.goal??undefined)]].map(([a,b])=>'<div class="metric">'+a+'<strong>'+b+unit+'</strong></div>').join('')}</div>
+ <section class="card"><div class="row"><h2>${ico('trend',22)}体重曲线</h2><div class="switch">${[7,30,0].map(v=>btn('range'+v,v?v+' 天':'全部',v===period?'active':'')).join('')}</div></div>
+ <div class="chart" id="chart"></div></section>
+ <section class="card"><div class="row"><h2>${ico('scale',22)}体重记录</h2><span class="small">共 ${keys.length} 条</span></div>
+ <div>${keys.slice(0,limit).map((k,i)=>'<div class="history"><span>'+k+'</span><strong>'+fmt(weightAt(k))+' kg</strong><span class="muted">'+delta(weightAt(k),weightAt(keys[i+1]))+(keys[i+1]?' kg':'')+'</span>'+btn('open'+k,'编辑'+ico('right',14),'link')+'</div>').join('')||'<p class="empty">暂无体重记录</p>'}</div>${keys.length>limit?btn('more','加载更多','link'):''}</section>`
+}
+function drawChart(){
+ const el=$('chart');if(!el)return;
+ const all=weights(),end=today(),start=period?shift(end,1-period):all[0],keys=all.filter(k=>k>=start&&k<=end),vs=keys.map(weightAt);
+ if(!vs.length){el.innerHTML='<div class="empty">'+ico('trend',45,'pink')+(all.length?'这段时间没有记录，试试选择「全部」':'记下第一次体重，就能在这里跟踪变化。')+'</div>';return}
+ const W=el.clientWidth,H=W<600?175:222,X=47,R=W-22,N=W<500?3:6;
+ const diff=(k,j)=>Math.round((date(k)-date(j))/86400000),days=diff(end,start);
+ const lo=Math.min(...vs,db.goal||Infinity),hi=Math.max(...vs,db.goal||0),gap=Math.max(.5,Math.ceil((hi-lo)*3)/10),mid=(hi+lo)/2;
+ const x=k=>days?X+diff(k,start)/days*(R-X):(R+X)/2,y=v=>14+(mid+gap*2-v)/gap*H/4;
+ const pts=keys.map(k=>x(k)+','+y(weightAt(k))),line='M'+pts.join(' L');
+ let html='<svg viewBox="0 0 '+W+' '+(H+50)+'" role="img" aria-label="体重曲线，单位千克"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ff799e" stop-opacity=".32"/><stop offset="1" stop-color="#ff799e" stop-opacity=".015"/></linearGradient></defs>';
+ for(let i=0;i<=4;i++){
+ const v=mid+(2-i)*gap;
+ html+='<path stroke="#eee6eb" d="M'+X+' '+y(v)+'H'+R+'"/><text font-size="12" fill="#83767d" x="0" y="'+(y(v)+4)+'">'+fmt(v)+'</text>'
+ }
+ for(const i of range(Math.min(days,N)+1)){
+ const d=shift(start,days?Math.round(i*days/Math.min(days,N)):0);
+ html+='<text font-size="12" text-anchor="middle" fill="#83767d" x="'+x(d)+'" y="'+(H+39)+'">'+d.slice(5).replace('-','/')+'</text>'
+ }
+ if(db.goal)html+='<path d="M'+X+' '+y(db.goal)+'H'+R+'" stroke="#a483ed" stroke-dasharray="5 5"/>';
+ html+='<path fill="url(#area)" d="'+line+' V'+(H+14)+' H'+x(keys[0])+' Z"/><path d="'+line+'" fill="none" stroke="#fa6389" stroke-width="3" stroke-linejoin="round"/>';
+ for(const k of keys)html+='<circle data-k="'+k+'" cx="'+x(k)+'" cy="'+y(weightAt(k))+'" r="'+(keys.length>65?2:4.5)+'" stroke="#fa6389" fill="white" stroke-width="2.5"><title>'+k+' · '+fmt(weightAt(k))+' kg</title></circle>';
+ el.innerHTML=html+'</svg><p class="chartInfo" id="info"></p>';
+ const info=k=>$('info').textContent=k+'　'+fmt(weightAt(k))+' kg'+(db.goal?'　虚线为目标体重':'');
+ info(keys.at(-1));el.onpointerover=e=>{if(e.target.dataset.k)info(e.target.dataset.k)};el.onclick=el.onpointerover
+}
+function render(){
+ $('bar').innerHTML=btn('today',use('logo',40)+'冯永杰年前减脂大决战','brand')+'<nav>'+[['home','每日打卡','home'],['trend','体重趋势','trend'],['calendar','打卡日历','calendar']].map(([id,l,ic])=>btn(id,ico(ic,19)+l,id===view?'active':'',id===view?'aria-current="page"':'')).join('')+'</nav><div class="profile">'+(mode==='host'||(!hosted&&location.protocol==='https:')?btn('pair',mode==='host'?'手机同步':'云同步','sync'):'')+btn('settings',ico('settings',22),'','aria-label="设置"')+btn('settings',use('avatar',41),'avatar','aria-label="个人设置"')+'</div>';
+ main.innerHTML=view==='home'?dashboard():view==='trend'?trends():calendar();
+ $('footer').innerHTML=ico('lock',14)+(online()?btn('retry','', '','id="syncStatus"'):(volatile?'当前无法保存，请及时导出备份':'数据仅保存在此浏览器'))+btn('settings','备份与设置');
+ if(view==='trend')drawChart();status();
+}
+function showDialog(title,content,submit){
+ modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('close',ico('close',17),'x','aria-label="关闭"')+'</div><form>'+content+'<p id="error" role="alert" class="danger hide"></p></form>';
+ modal.querySelector('form').onsubmit=e=>{e.preventDefault();submit()};
+ if(!modal.open)modal.showModal()
+}
+function problem(msg){$('error').classList.remove('hide');$('error').textContent=msg}
+function settings(){
+ showDialog('目标与数据设置',`<label>目标体重（kg）<input class="field" type="text" id="target" inputmode="decimal" value="${db.goal?fmt(db.goal):''}" placeholder="选填，留空可取消目标"></label>
+ <button class="primary">保存设置</button><hr>
+ <h3>数据备份</h3><p class="small">${online()?'记录保存在'+(hosted?'电脑上，手机和电脑通过局域网同步。':'私有 GitHub 仓库中。'):'数据保存在当前浏览器。'}建议定期导出备份。</p>
+ <div class="actions">${btn('export','导出备份','secondary')}${btn('import','导入备份','secondary')}</div><input type="file" accept=".json,application/json" id="file" hidden>`,()=>{
+ const raw=$('target').value.trim(),n=Number(raw);
+ if(raw&&!validWeight(n))return problem('请输入 1 到 999.9 之间的体重，最多一位小数。');
+ db.goal=raw?n:null;save({a:"goal",value:db.goal});modal.close();render();notify(volatile?'当前仅临时保存':'目标设置已保存')
+ });
+ $('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const backup=parseData(await f.text());
+ showDialog('确认导入备份','<p>备份中有 '+Object.keys(backup.days).length+' 天的记录。导入将覆盖当前记录和目标体重，建议先导出当前数据。</p><div class="actions">'+btn('settings','取消','secondary')+'<button class="primary">确认覆盖</button></div>',()=>{db=backup;save();modal.close();render();notify(volatile?'已导入，当前仅临时保存':'备份已恢复')})
+ }catch{problem('无法读取备份，请选择本网站导出的 JSON 文件。');e.target.value=''}
+ }
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
+ const a=b.dataset.do;
+ if(a==='pair')return pairing();if(a==='retry')return refresh();
+ if(a==='close')return modal.close();
+ if(a==='settings')return settings();
+ if(a==='export'){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));link.download='冯永杰年前减脂大决战-'+today()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);return
+ }
+ if(a==='import')return $('file').click();
+ if(a==='today'||a==='add'){focusDay=today();go('home');if(a==='add')$('kg').focus();return}
+ if(a==='calendar'){month=focusDay.slice(0,7);return go('calendar')}
+ if(a==='trend'||a==='home')return go(a);
+ if(a.startsWith('open')){focusDay=a.slice(4);return go('home')}
+ if(a.startsWith('date'))focusDay=a.slice(4);
+ if(a.startsWith('week-'))focusDay=shift(focusDay,a.endsWith('prev')?-7:7);
+ if(a.startsWith('month-')){let d=date(month+'-01');d.setMonth(d.getMonth()+(a.endsWith('prev')?-1:1));month=key(d).slice(0,7)}
+ if(a.startsWith('range'))period=+a.slice(5);
+ if(a==='more')limit+=15;
+ if(a.startsWith('tick-')){
+ const type=a.slice(-1),done=rec(focusDay)[type];if(focusDay>today()||type==='b'&&!strength(focusDay))return;
+ update(focusDay,type,done?undefined:true);return notify(volatile?'当前仅临时保存':done?'已取消打卡':(type==='a'?'有氧运动':'无氧训练')+'已打卡 ✓')
+ }
+ if(a.startsWith('delete')){
+ const k=a.slice(6);
+ return showDialog('删除体重记录','<p>确认删除 '+k+' 的体重记录（'+fmt(weightAt(k))+' kg）？当天的运动打卡会保留。</p><div class="actions">'+btn('close','取消','secondary')+'<button class="primary">确认删除</button></div>',()=>{update(k,'w');modal.close();notify('已删除该次体重记录')})
+ }
+ render()
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='weightForm')return;e.preventDefault();
+ if(focusDay>today())return;
+ const v=Number($('kg').value.trim());
+ if(!validWeight(v)){$('kg').focus();return notify('请输入 1 到 999.9 之间的体重，最多一位小数')}
+ update(focusDay,'w',v);notify(volatile?'当前仅临时保存':'已记录 '+fmt(v)+' kg')
+});
+window.addEventListener('resize',drawChart);
+window.addEventListener('storage',e=>{if(!online()&&e.key===storageKey&&!modal.open){read();render()}});
+let lastDay=today();
+function checkDay(){const t=today();if(t!==lastDay&&!modal.open){if(focusDay===lastDay)focusDay=t;lastDay=t;render()}}
+window.addEventListener('focus',checkDay);setInterval(checkDay,60000);
+if(!hosted)render();
+if(online()){
+ if(hosted)main.innerHTML='<div class="empty">正在连接同步服务…</div>';
+ refresh();setInterval(()=>{if(!document.hidden&&!modal.open)refresh()},hosted?4000:45000);
+ window.addEventListener('focus',()=>{if(!modal.open)refresh()});window.addEventListener('online',refresh)
+}
+</script></body></html>
