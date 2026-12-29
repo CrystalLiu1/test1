@@ -45,6 +45,7 @@ main.wrap{margin-top:14px;gap:13px}.hero{min-height:163px;border-radius:18px}.sc
 @media(min-width:656px) and (max-width:740px){nav svg{display:none}.greet h1 svg{display:none}}
 @media(max-width:655px){.brand{font-size:17px}.profile .avatar{display:none}.greet h1{font-size:21px;gap:0;margin:7px 0 11px}.greet h1 em{margin:0 4px 2px}.greet h1 svg{display:none}.profile .sync{padding:6px 8px;font-size:12px}.profile{gap:9px}.scenery{right:-76px}.profile .sync svg{display:none}}
 @media(max-width:385px){.brand{font-size:15px}.greet h1{font-size:18px}.greet h1 em{margin:0 3px 2px}.scenery{right:-73px}.brand svg{width:25px}}
+@media(max-width:344px){.scenery{right:-86px}.brand{font-size:14px}.profile{gap:6px}}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="shoe" viewBox="0 0 76 70">
@@ -175,13 +176,13 @@ async function api(path,body){
 async function github(c,body,check=false){
  const url='https://api.github.com/repos/'+c.repo+(check?'':'/contents/diary.json');
  const r=await fetch(url,{method:body?'PUT':'GET',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({content:btoa(JSON.stringify(body.data)),message:'Update diary',...(body.rev==='0'?{}:{sha:body.rev})}):undefined,signal:AbortSignal.timeout(15000)});
- if(!check&&!body&&r.status===404)return {rev:'0',data:blank()};
+ if(!check&&!body&&r.status===404){await github(c,null,true);return {rev:'0',data:blank()}}
  if(!r.ok)throw Error(String(r.status));const result=await r.json();
  if(check){if(!result.private)throw Error('public');return}
  if(body)return {rev:result.content.sha};
  return {rev:result.sha,data:parseData(atob(result.content))}
 }
-async function remote(body){if(hosted)return api('data',body);if(!gh)throw Error();if(body)await github(gh,null,true);return github(gh,body)}
+async function remote(body){if(hosted)return api('data',body);if(!gh)throw Error();if(body||revision===null)await github(gh,null,true);return github(gh,body)}
 function candidate(base,edits){
  let copy=structuredCloneSafe(base);
  for(const c of edits){
@@ -207,7 +208,7 @@ async function sync(){
  const count=changes.length,old=await remote(),data=candidate(parseData(JSON.stringify(old.data)),changes.slice(0,count));
  try{const info=await remote({rev:old.rev,data});revision=info.rev}
  catch(e){if((e.message==='409'||e.message==='422')&&++tries<4)continue;throw e}
- changes.splice(0,count);
+ changes.splice(0,count);keepPending();
  const next=candidate(data,changes);
  if(JSON.stringify(next)!==JSON.stringify(db)){const redraw=remoteDisplay();db=next;remember();redraw()}
  }
@@ -242,11 +243,12 @@ async function pairing(){
  }
  if(mode==='mobile')return refresh();
  if(location.protocol!=='https:')return settings();
- if(gh)return showDialog('GitHub 同步','<p>正在同步至你的私有仓库。断开仅移除此浏览器中的连接信息，记录会保留。</p><div class="actions">'+btn('close','返回','secondary')+'<button class="primary">断开同步</button></div>',()=>{localStorage.removeItem(ghKey);location.reload()});
- showDialog('连接私有仓库',`<p class="small">在 GitHub 新建单独的私有仓库，勾选添加 README。为它创建仅限此仓库、Contents 可读写的细粒度令牌。只在本人的设备中输入，令牌保存在此浏览器，仅发往 GitHub。请勿在公共设备使用。</p>
- <label>私有数据仓库<input class="field" id="repo" placeholder="用户名/fit-diary-data" required></label>
- <label>细粒度令牌<input class="field" id="token" type="password" autocomplete="off" required></label>
- <p class="small">已有云端记录时，将用云端记录替换本地记录，请先备份。空仓库会上传本地记录。每台设备需分别连接。</p>
+ if(gh&&changes.length&&!failed)return showDialog('尚未同步','<p>有记录等待上传。请检查网络后重试，或先导出备份再切换账户。</p><div class="actions">'+btn('close','返回','secondary')+'<button class="primary">重试</button></div>',()=>{modal.close();sync()});
+ if(gh)return showDialog('GitHub 同步','<p>'+(failed?'暂时无法连接，请先导出备份，检查网络或断开后用新令牌重新连接。':'已连接至你的私有仓库。')+'断开仅移除此浏览器中的连接信息，记录会保留。</p><div class="actions">'+btn('close','返回','secondary')+'<button class="primary">断开同步</button></div>',()=>{localStorage.removeItem(ghKey);location.reload()});
+ showDialog('连接私有仓库',`<p class="small">首次连接时，<a class="link" href="https://github.com/settings/personal-access-tokens/new?name=Fit%20Diary&amp;contents=write" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌 ↗</a>。<br>选择 <b>Only select repositories</b>，只勾选存放记录的私有仓库。确认 <b>Contents</b> 为 <b>Read and write</b>，生成后粘贴到下方。</p>
+ <label>私有数据仓库<input class="field" id="repo" placeholder="用户名/私有仓库名" required></label>
+ <label>细粒度令牌<input class="field" id="token" type="password" placeholder="仅在自己的设备上粘贴" autocomplete="off" required></label>
+ <p class="small">令牌保存在此浏览器，只发往 GitHub。每台设备需分别连接。首次连接会上传本地记录，云端已有数据时会替换本地记录，请先备份。</p>
  <button class="primary">连接并同步</button>`,async()=>{
  const c={repo:$('repo').value.trim(),token:$('token').value.trim()};
  if(!/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(c.repo)||!c.token.startsWith('github_pat_'))return problem('请填写仓库路径和 GitHub 细粒度令牌');
@@ -277,7 +279,13 @@ function parseData(s){
 let db=blank();
 function read(){try{const s=localStorage.getItem(storageKey);db=s===null?blank():parseData(s);volatile=false}catch{volatile=true}}
 if(!hosted)read();
-function save(edit){remember();if(online()){changes.push(edit||{whole:structuredCloneSafe(db)});sync()}}
+const pendingKey=()=>ghKey+'.pending.'+gh.repo;
+if(gh){try{const saved=JSON.parse(localStorage.getItem(pendingKey()));if(Array.isArray(saved))changes=saved}catch{}}
+function keepPending(){
+ if(!gh)return;
+ try{if(changes.length)localStorage.setItem(pendingKey(),JSON.stringify(changes));else localStorage.removeItem(pendingKey())}catch{volatile=true}
+}
+function save(edit){remember();if(online()){changes.push(edit||{whole:structuredCloneSafe(db)});keepPending();sync()}}
 function notify(msg){clearTimeout(toastTimer);$('toast').textContent=msg;toastTimer=setTimeout(()=>$('toast').textContent='',2600)}
 function update(k,a,value){
  const r=db.days[k]??={};if(value===undefined)delete r[a];else r[a]=value;
